@@ -20,3 +20,9 @@ PROJECTS = {
     41: project("Enterprise GRC Management Platform", "Maintain a business risk and obligation register.",
                 [field("category", "Business category"), LIKELIHOOD, IMPACT, DATE, STATUS], "risk"),
 }
+
+# Additional workflow fields
+PROJECTS[41]["fields"].extend([
+    field('response', 'Risk response', 'select', ('Monitor', 'Mitigate', 'Accept', 'Transfer'), 'Monitor'),
+    field('action', 'Treatment action', 'long', (), ''),
+])
